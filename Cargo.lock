@@ -4502,7 +4502,21 @@ checksum = "06683b93020a07e3dbcf5f8c0f6d40080d725bea7936fc01ad345c01b97dc270"
 dependencies = [
  "base64 0.21.7",
  "bytes 1.10.1",
- "headers-core",
+ "headers-core 0.2.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "http 0.2.9",
+ "httpdate",
+ "mime",
+ "sha1",
+]
+
+[[package]]
+name = "headers"
+version = "0.3.9"
+source = "git+https://github.com/gz/headers.git?branch=add-flyv1-auth#1982a99f6d8e1136483079dab2abedbd24c5be62"
+dependencies = [
+ "base64 0.21.7",
+ "bytes 1.10.1",
+ "headers-core 0.2.0 (git+https://github.com/gz/headers.git?branch=add-flyv1-auth)",
  "http 0.2.9",
  "httpdate",
  "mime",
@@ -4514,6 +4528,14 @@ name = "headers-core"
 version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e7f66481bfee273957b1f20485a4ff3362987f85b2c236580d81b4eb7a326429"
+dependencies = [
+ "http 0.2.9",
+]
+
+[[package]]
+name = "headers-core"
+version = "0.2.0"
+source = "git+https://github.com/gz/headers.git?branch=add-flyv1-auth#1982a99f6d8e1136483079dab2abedbd24c5be62"
 dependencies = [
  "http 0.2.9",
 ]
@@ -4965,7 +4987,7 @@ checksum = "ca815a891b24fdfb243fa3239c86154392b0953ee584aa1a2a1f66d20cbe75cc"
 dependencies = [
  "bytes 1.10.1",
  "futures 0.3.31",
- "headers",
+ "headers 0.3.9 (registry+https://github.com/rust-lang/crates.io-index)",
  "http 0.2.9",
  "hyper 0.14.28",
  "openssl",
@@ -12094,7 +12116,7 @@ dependencies = [
  "h2 0.4.12",
  "hash_hasher",
  "hashbrown 0.14.5",
- "headers",
+ "headers 0.3.9 (git+https://github.com/gz/headers.git?branch=add-flyv1-auth)",
  "heim",
  "hex",
  "hickory-proto",
@@ -12384,7 +12406,7 @@ dependencies = [
  "float_eq",
  "futures 0.3.31",
  "futures-util",
- "headers",
+ "headers 0.3.9 (registry+https://github.com/rust-lang/crates.io-index)",
  "http 0.2.9",
  "hyper-proxy",
  "indexmap 2.11.0",
@@ -12746,7 +12768,7 @@ dependencies = [
  "bytes 1.10.1",
  "futures-channel",
  "futures-util",
- "headers",
+ "headers 0.3.9 (registry+https://github.com/rust-lang/crates.io-index)",
  "http 0.2.9",
  "hyper 0.14.28",
  "log",

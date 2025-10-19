@@ -299,6 +299,14 @@ pub enum Auth {
         token: SensitiveString,
     },
 
+    /// fly.io FlyV1 authentication.
+    ///
+    /// The FlyV1 authentication token is passed as-is.
+    FlyV1 {
+        /// The FlyV1 authentication token.
+        token: SensitiveString,
+    },
+
     #[cfg(feature = "aws-core")]
     /// AWS authentication.
     Aws {
@@ -345,6 +353,10 @@ impl Auth {
             Auth::Bearer { token } => match Authorization::bearer(token.inner()) {
                 Ok(auth) => map.typed_insert(auth),
                 Err(error) => error!(message = "Invalid bearer token.", token = %token, %error),
+            },
+            Auth::FlyV1 { token } => match Authorization::flyv1(token.inner()) {
+                Ok(auth) => map.typed_insert(auth),
+                Err(error) => error!(message = "Invalid FlyV1 token.", token = %token, %error),
             },
             #[cfg(feature = "aws-core")]
             _ => {}
